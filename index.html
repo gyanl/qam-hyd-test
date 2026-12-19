@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A Constellation in Hyderabad · Quiet Art Movement</title>
+<meta name="description" content="Five spaces in Hyderabad. Explore the artworks from around, above and inside the stepwell.">
+<meta property="og:title" content="A Constellation in Hyderabad">
+<meta property="og:description" content="Quiet Art Movement · Around, Above and Inside">
+<meta property="og:image" content="https://gyanl.com/qam-hyd-test/preview.png">
+<style>
+@font-face{font-family:Satoshi;src:url(assets/satoshi-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(assets/satoshi-500.woff2);font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#101010;font:500 16px/1.4 Satoshi,sans-serif}
+a{color:inherit;text-decoration:none}
+header,main{width:min(90%,1440px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{padding:20px 0;gap:32px}
+header img{display:block;height:48px;width:auto}
+nav{display:flex;align-items:center;gap:clamp(18px,2.1vw,40px);margin-left:auto}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.picker{display:flex;flex:none;gap:2px;padding:4px;background:#efefed;border-radius:10px}
+.picker button{cursor:pointer;color:#333;background:transparent;font:500 15px/1 Satoshi,sans-serif;padding:12px 17px;border:0;border-radius:7px}
+.picker button:hover{background:#dededb}
+.picker button[aria-pressed=true]{color:white;background:#101010}
+.picker button:focus-visible{outline:2px solid #2977c5;outline-offset:2px}
+main{min-height:calc(94svh - 88px);padding:18px 0 40px;gap:4vw}
+.intro{flex:1}
+h1{font-size:clamp(29px,3.55vw,68px);font-weight:500;line-height:1.34;margin:0}
+.intro p{font-size:clamp(17px,1.65vw,24px);color:#525252;font-weight:400;margin:24px 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.actions a{padding:12px 16px;font-size:14px;border:1px solid #161616;border-radius:6px}
+.actions a:first-child,.actions a:hover{background:#101010;color:#fff}
+.actions a:first-child:hover{background:#343434}
+main .sw{width:min(43vw,calc(100svh - 144px),640px);min-width:350px;margin:0}
+@media(max-width:1200px){nav{display:none}}
+@media(max-width:767px){
+header,main{width:calc(100% - 36px)}
+header{padding:14px 0;gap:8px;position:sticky;top:0;background:#fff;z-index:5}
+header img{height:34px}
+.picker button{padding:12px clamp(9px,3vw,18px);font-size:14px}
+main{flex-direction:column-reverse;gap:28px;padding:4px 0 40px;min-height:auto}
+main .sw{width:min(100%,480px);min-width:0}
+.intro{width:min(100%,480px)}
+.intro p{margin:10px 0 20px}
+}
+@media(max-width:365px){header,main{width:calc(100% - 24px)}header img{height:28px}.picker button{padding:11px 8px}.actions a{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<a href="https://quietart.com/"><img src="assets/qam-wordmark.png" alt="Quiet Art Movement"></a>
+<nav><a href="https://quietart.com/artists">The Artists</a><a href="https://quietart.com/artworks">The Art</a><a href="https://quietart.com/selections">The Selections</a><a href="https://quietart.com/constellations">The Constellations</a><a href="https://quietart.com/the-movement">The Movement</a><a href="https://quietart.com/the-spaces">The Space(s)</a></nav>
+<div class="picker" role="group" aria-label="Stepwell view">
+<button value="around" aria-pressed="true">Around</button>
+<button value="above" aria-pressed="false">Above</button>
+<button value="inside" aria-pressed="false">Inside</button>
+</div>
+</header>
+<main>
+<div class="intro"><h1>Artist forward.<br>For the future of art.</h1>
+<p>An ecosystem where art breathes; artists grow.</p>
+<div class="actions"><a href="https://quietart.com/the-movement">Join the movement</a><a href="https://quietart.com/artworks">Explore the art</a></div></div>
+<div class="sw" id="stepwell" role="group" aria-label="A Constellation in Hyderabad, five spaces">
+  <div class="sw-panel">
+    <canvas aria-hidden="true"></canvas>
+    <p class="sw-head"><b>A Constellation in Hyderabad</b><br>1 Dec — 10 Jan</p>
+    <a class="sw-label" href="https://quietart.com/constellations/a-constellation-in-hyderabad"></a>
+    <div class="sw-stars"></div>
+    <button class="sw-pause" aria-label="Pause"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17.5"/><path class="hold" d="M13 12h3.4v12H13zM19.6 12H23v12h-3.4z"/><path class="play" d="M14.5 11.5l10 6.5-10 6.5z"/></svg></button>
+  </div>
+</div>
+<style>
+.sw { --in: 24px; container-type: inline-size; width: 100%; max-width: 640px; aspect-ratio: 1; margin-inline: auto; display: flex; flex-direction: column; font-family: Satoshi, system-ui, sans-serif; }
+.sw p { margin: 0; }
+.sw-panel { position: relative; flex: 1; min-height: 0; border-radius: 6px; overflow: hidden; background: #0b0b0c; color: #fff; }
+.sw canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.sw-head { position: absolute; left: var(--in); top: 20px; pointer-events: none; font-size: 17px; line-height: 1.4; color: #b4b4af; }
+.sw-head b { font-weight: 500; color: #fff; }
+.sw-label { position: absolute; left: var(--in); bottom: 20px; display: block; height: 66px; right: var(--in); color: inherit; text-decoration: none; }
+.sw-label span { display: block; font-size: 17px; line-height: 1.45; color: #c4c4bf; }
+.sw-label .n { font-size: 26px; font-weight: 500; line-height: 1.3; margin-bottom: 4px; color: #fff; }
+.sw-label:hover .n { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.sw-label div { animation: sw-in .28s cubic-bezier(.22, 1, .36, 1); }
+@keyframes sw-in { from { opacity: 0; transform: translateY(12px); } }
+.sw-stars { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
+.sw button { width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.sw button svg { display: block; width: 15px; overflow: visible; transition: transform .35s; }
+.sw button path { fill: #8d8d90; transition: fill .35s; }
+.sw button:hover path, .sw [aria-current] path { fill: #fff; }
+.sw [aria-current] svg { transform: scale(1.55); }
+.sw :focus-visible { outline: 2px solid #8fb3c9; outline-offset: 2px; border-radius: 6px; }
+.sw .sw-pause { position: absolute; right: 12px; top: 14px; }
+.sw .sw-pause svg { width: 30px; }
+.sw .sw-pause circle { fill: none; stroke: #77777a; }
+.sw .sw-pause:hover circle { stroke: #fff; }
+.sw .sw-pause path { fill: #fff; }
+.sw .play, .sw.paused .hold { display: none; } .sw.paused .play { display: inline; }
+/* a phone needs a little more height to keep the words at reading size */
+@media (max-width: 767px) {
+  .sw { --in: 18px; aspect-ratio: 4 / 5; }
+  .sw-head { top: 14px; font-size: 16px; } .sw .sw-pause { top: 8px; right: 6px; } .sw-stars { right: 4px; }
+  .sw-label { bottom: 14px; } .sw-label span { font-size: 15px; } .sw-label .n { font-size: 23px; }
+  .sw-stars button { height: 34px; }
+}
+
+@media (max-width: 359px) {
+  .sw { --in: 14px; aspect-ratio: 5 / 8; }
+  .sw-head { font-size: 15px; } .sw-label .n { font-size: 21px; } .sw-stars { transform: translateY(-67%); } .sw-stars button { height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {  .sw button svg { transition: none; } }
+@media(max-width: 430px) {
+  .sw-label span { text-wrap: pretty; line-height: 1.32; }
+}
+
+@container (max-width: 420px) { .sw .sw-label { height: 82px; } }
+@media (prefers-reduced-motion: reduce) { .sw-label div { animation: none; } }
+</style>
+<script>
+(() => {
+const picker = document.querySelector(".picker");
+const choices = Array.from(picker.querySelectorAll("button"));
+let VIEW = "around";
+// Each entry binds the photograph, caption and source link for one site.
+const SPACES = [
+  {
+    "name": "Golconda Fort",
+    "title": "Tones",
+    "artist": "Ansh Kumar",
+    "href": "https://www.instagram.com/p/Dgm8Syxysgs/",
+    "src": "assets/tones.webp"
+  },
+  {
+    "name": "Bansilalpet step well",
+    "title": "Drip. Drop—Drop—",
+    "artist": "Ansh Kumar",
+    "href": "https://www.instagram.com/p/Dgm8Syxysgs/",
+    "src": "assets/drip-drop.webp"
+  },
+  {
+    "name": "Koti Women’s College",
+    "title": "Taank jhaank II",
+    "artist": "Ansh Kumar",
+    "href": "https://quietart.com/artworks/taank-jhaank-ii-3490",
+    "src": "assets/taank-jhaank-ii-3490.webp"
+  },
+  {
+    "name": "Salar Jung Museum",
+    "title": "Entwining 1",
+    "artist": "Dayananda Nagaraju",
+    "href": "https://quietart.com/artworks/entwining-1-621",
+    "src": "assets/entwining-1-621.webp"
+  },
+  {
+    "name": "Falaknuma bus depot",
+    "title": "The sound of thirst",
+    "artist": "Yallaling Chalawadi",
+    "href": "https://www.instagram.com/p/Dgm8Syxysgs/",
+    "src": "assets/sound-of-thirst.webp"
+  }
+];
+const N = SPACES.length, HOLD = 4.5, C = 345;
+const root = document.getElementById("stepwell"), $ = (s) => root.querySelector(s);
+const cv = $("canvas"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)");
+let active = 0, paused = still.matches, held = 0, clock = 0, yaw = 0, unit = 1, dpr = 1, depth = 0, H = 680, top = 90, foot = 540, drag = null, hit = [];
+const lit = SPACES.map((_, k) => k ? 0 : 1);
+
+const stars = SPACES.map((s, i) => {
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", s.name);
+  b.innerHTML = '<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-13 3.9-3.9 13 0 3.9 3.9 0 13-3.9 3.9-13 0-3.9-3.9Z"/></svg>';
+  b.onclick = () => choose(i);
+  b.onkeydown = (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); choose((active + d + N) % N); stars[active].focus(); }
+  };
+  $(".sw-stars").append(b);
+  s.img = new Image();
+  s.img.onload = () => draw();
+  s.img.src = s.src;
+  b.title = s.name;
+  return b;
+});
+function choose(i) {
+  active = i; held = 0;
+  const s = SPACES[i];
+  const label = $(".sw-label");
+  label.dataset.source = s.href;
+  label.innerHTML = `<div><span class="n">${s.name}</span><span>${s.title} by ${s.artist}</span></div>`;
+  stars.forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  if (paused) settle();
+  draw();
+}
+function settle() { lit.forEach((_, k) => lit[k] = k === active ? 1 : 0); depth = active; }
+function setPaused(p) { if(p) { clock = Math.max(3,clock); settle(); draw(); } paused = p; root.classList.toggle("paused", p); $(".sw-pause").setAttribute("aria-label", p ? "Play" : "Pause"); }
+$(".sw-pause").onclick = () => setPaused(!paused);
+
+// the stepwell from the hyderabad reel, one terrace for each space
+const clamp = (x) => Math.max(0, Math.min(1, x)), out = (x) => 1 - Math.pow(1 - clamp(x), 3), sine = (x) => (1 - Math.cos(Math.PI * clamp(x))) / 2;
+const cameras = { around: { x: [1, .24], z: [1.55, .62], drop: .21, flight: .13 }, above: { x: [1.12, .71], z: [1.12, .71], drop: .1, flight: .12 }, inside: { x: [1.15, .34], z: [1.7, .7], drop: .3, flight: .15 } };
+let S = cameras[VIEW];
+const half = (r, k) => r[0] - k * (r[0] - r[1]) / N;
+function well(t) {
+  const ys = [0], P = [], L = [], treads = [];
+  for (let k = 0; k < N; k++) ys.push(ys[k] - S.drop * sine((t - .1 - k * .2) / 1.9));
+  const ring = (k, y, lv) => {
+    const i = P.length, a = half(S.x, k), b = half(S.z, k);
+    P.push([-a, y, -b], [a, y, -b], [a, y, b], [-a, y, b]);
+    for (let s = 0; s < 4; s++) L.push([i + s, i + (s + 1) % 4, lv]);
+    return i;
+  };
+  const join = (i, j, lv) => { for (let s = 0; s < 4; s++) L.push([i + s, j + s, lv]); };
+  let outer = ring(0, 0, 0), prev = -1;
+  for (let k = 0; k < N; k++) {
+    const up = ring(k + 1, ys[k], k); join(outer, up, k); treads.push([outer, up]);
+    const dn = ring(k + 1, ys[k + 1], k + 1); join(up, dn, -1); outer = dn;
+  }
+  for (let k = 0; k <= N; k++) {
+    const i = P.length, b = half(S.z, k);
+    P.push([-S.flight, ys[k], -b], [S.flight, ys[k], -b]); L.push([i, i + 1, -1]);
+    if (prev >= 0) L.push([prev, i, -1], [prev + 1, i + 1, -1]);
+    prev = i;
+  }
+  return { P, L, ys, treads, pool: outer };
+}
+function camera() {
+  const z = foot - top, cy = top + z / 2;
+  const u = still.matches && paused ? 0 : clock;
+  if (VIEW === "around") {
+    const y = .62 + yaw + u * .045, p = .74, d = 5.4, at = [0, -.32, 0];
+    return { eye: [d * Math.cos(p) * Math.sin(y), at[1] + d * Math.sin(p), d * Math.cos(p) * Math.cos(y)], at, f: Math.min(1.12, z / 385) * 715, cy: cy + z * .035 };
+  }
+  if (VIEW === "above") return { eye: [0, 6, .001], at: [0, 0, 0], roll: Math.sin(u * .16) * .05 + yaw * .3, f: z * 2.42, cy };
+  // one terrace lower and one step further in for every space
+  const y = -S.drop * depth, sway = Math.sin(u * .2) * .05 + yaw * .25;
+  return { eye: [sway, y + .72, half(S.z, depth) * .86 + .62], at: [sway * .3, y + .02, -half(S.z, depth)], f: z * 1.62, cy };
+}
+function projector(c) {
+  const sub = (a, b) => a.map((v, j) => v - b[j]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], norm = (v) => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+  const f = norm(sub(c.at, c.eye)), r = VIEW === "above" ? [Math.cos(c.roll), 0, Math.sin(c.roll)] : norm([-f[2], 0, f[0]]);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  return { view: (Q) => { const d = sub(Q, c.eye); return [dot(d, r), dot(d, u), dot(d, f)]; }, flat: ([x, y, z]) => [C + c.f * x / z, c.cy - c.f * y / z], scale: (z) => c.f / z };
+}
+
+const glow = document.createElement("canvas"); glow.width = glow.height = 64;
+{ const k = glow.getContext("2d"), q = k.createRadialGradient(32, 32, 0, 32, 32, 32); [[0, .32], [.18, .11], [.5, .025], [1, 0]].forEach(([o, a]) => q.addColorStop(o, `rgba(255,255,255,${a})`)); k.fillStyle = q; k.fillRect(0, 0, 64, 64); }
+function star(x, y, r, a = 1) { g.globalAlpha = a; g.drawImage(glow, x - r * 7, y - r * 7, r * 14, r * 14); g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; }
+// the whole work is always shown: fitted inside its box, never cropped
+function picture(k, x, y, bw, bh, a, foot) {
+  const im = SPACES[k].img; if (a < .01 || !im.naturalWidth) return;
+  const s = Math.min(bw / im.width, bh / im.height), w = im.width * s, h = im.height * s;
+  g.globalAlpha = a; g.drawImage(im, x - w / 2, foot ? y - h : y - h / 2, w, h); g.globalAlpha = 1;
+}
+const NEAR = .06;
+const field = (() => { let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; return Array.from({ length: 420 }, () => [r() * 720, r() * 1000, .4 + Math.pow(r(), 3) * 1.3, .06 + Math.pow(r(), 2.2) * .5]); })();
+
+function draw() {
+  g.setTransform(dpr * unit, 0, 0, dpr * unit, 0, 0); g.clearRect(0, 0, 720, H);
+  const t = still.matches ? 99 : clock, M = well(t), pr = projector(camera()), V = M.P.map(pr.view), px = 1 / unit, born = (i) => .1 + i * .032;
+  hit = M.treads.map(([o, i]) => {
+    const q = [o, o + 1, o + 2, o + 3, i, i + 1, i + 2, i + 3].map(j => V[j]); if (q.some(p => p[2] < NEAR)) return null;
+    const s = q.map(pr.flat), path = new Path2D();
+    [[0, 1, 2, 3], [7, 6, 5, 4]].forEach(r => { r.forEach((j, n) => n ? path.lineTo(...s[j]) : path.moveTo(...s[j])); path.closePath(); });
+    return path;
+  });
+  hit.forEach((p, k) => { if (p && lit[k] > .01) { g.fillStyle = `rgba(255,255,255,${.1 * lit[k]})`; g.fill(p, "evenodd"); } });
+  g.lineCap = "round";
+  for (const [a, b, lv] of M.L) {
+    const p = out((t - Math.max(born(a), born(b)) - .08) / .5); let A = V[a], B = V[b];
+    if (p <= 0 || (A[2] < NEAR && B[2] < NEAR)) continue;
+    const cut = (p1, p2) => { const w = (NEAR - p1[2]) / (p2[2] - p1[2]); return p1.map((v, j) => v + (p2[j] - v) * w); };
+    if (A[2] < NEAR) A = cut(A, B); else if (B[2] < NEAR) B = cut(B, A);
+    const [x1, y1] = pr.flat(A), [x2, y2] = pr.flat(B), on = lv >= 0 && lv < N ? lit[lv] : 0;
+    g.strokeStyle = `rgba(255,255,255,${.3 + .5 * on})`; g.lineWidth = (1 + .4 * on) * px;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p); g.stroke();
+  }
+  V.forEach((q, i) => { const p = out((t - born(i)) / .45); if (p > 0 && q[2] > NEAR * 4) star(...pr.flat(q), 2 * p * Math.sqrt(px)); });
+  fade();
+  const come = out((t - .35) / .85);
+  ({ around, above, inside })[VIEW](M, pr, come, px);
+  g.globalCompositeOperation = "destination-over";
+  for (const [x, y, r, a] of field) {
+    // no stars behind the words
+    if (x < 600 && (y < top || y > foot)) continue;
+    g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.globalCompositeOperation = "source-over";
+}
+// the lines fade out before they reach the words at the top and foot of the panel
+function fade() {
+  g.globalCompositeOperation = "destination-out";
+  const edge = VIEW === "inside" ? 60 : 8;
+  for (const [a, b, y, h] of [[foot, foot - edge, foot - edge, H], [top - 8, top + edge, 0, top + edge]]) {
+    const q = g.createLinearGradient(0, a, 0, b); q.addColorStop(0, "#000"); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(0, y, 720, h);
+  }
+  if (VIEW === "inside") { const q = g.createLinearGradient(650, 0, 570, 0); q.addColorStop(0, "#000"); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(570, 0, 150, H); }
+  g.globalCompositeOperation = "source-over";
+}
+// Only the selected site can draw its image. The others remain star markers.
+const SIDE = [[-.62, 1], [1, .45], [.1, 1], [-1, -.35], [1, -.5]], mid = (r, k) => (half(r, k) + half(r, k + 1)) / 2;
+function around(M, pr, come, px) {
+  const h = foot - top, x = C, y = top + h * .455;
+  SPACES.forEach((site,k) => {
+    const home = pr.flat(pr.view([SIDE[k][0] * mid(S.x, k), M.ys[k], SIDE[k][1] * mid(S.z, k)]));
+    if(k === active) {
+      g.strokeStyle = `rgba(255,255,255,${.55 * come})`; g.lineWidth = px;
+      g.beginPath();g.moveTo(...home);g.lineTo(x,y);g.stroke();
+    }
+    star(...home,(k===active?4.5:2.6)*Math.sqrt(px),come);
+  });
+  // Keep the wireframe visible through open parts of the work, at lower contrast.
+  g.save();
+  const falloff = g.createRadialGradient(x,y,0,x,y,h*.41);
+  falloff.addColorStop(0,"rgba(11,11,12,.83)");
+  falloff.addColorStop(.58,"rgba(11,11,12,.58)");
+  falloff.addColorStop(1,"rgba(11,11,12,0)");
+  g.fillStyle = falloff;
+  g.fillRect(0,0,720,H);
+  g.restore();
+  const e = out(lit[active]);
+  picture(active,x,y + (1-e)*h*.18, Math.min(380,h*.92),h*.565,come*e);
+}
+// the pool holds the work, the way the record's label holds the show
+function above(M, pr, come, px) {
+  const q = [0, 1, 2].map(j => pr.flat(pr.view(M.P[M.pool + j]))), side = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]);
+  picture(active, (q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, side * .88, side * .84, come * out(lit[active]));
+  // one bright star keeps walking round the chosen terrace
+  const a = mid(S.x, active), u = (still.matches && paused ? .1 : (clock * .045) % 1) * 4, s = Math.floor(u), f = (u - s) * 2 - 1, p = [[f, -1], [1, f], [-f, 1], [-1, -f]][s];
+  star(...pr.flat(pr.view([p[0] * a, M.ys[active], p[1] * a])), 3.8 * Math.sqrt(px), come);
+}
+// the work hangs over the far steps of the terrace you are standing on
+function inside(M, pr, come) {
+  const e = out(lit[active]), h = foot-top;
+  picture(active,C,top+h*(.45+.09*(1-e)),Math.min(420,h*.95),h*.62,come*e);
+}
+
+const under = (e) => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / unit, y = (e.clientY - b.top) / unit; g.setTransform(1, 0, 0, 1, 0, 0); return hit.findIndex(p => p && g.isPointInPath(p, x, y, "evenodd")); };
+cv.addEventListener("pointerdown", (e) => drag = { x: e.clientX, yaw, moved: false });
+addEventListener("pointermove", (e) => {
+  if (drag) {
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) drag.moved = true;
+    if (drag.moved) { yaw = drag.yaw - dx * .008; if (VIEW !== "around") yaw = Math.max(-1, Math.min(1, yaw)); if (paused) draw(); }
+  } else if (e.target === cv) cv.style.cursor = VIEW !== "inside" && under(e) >= 0 ? "pointer" : "";
+});
+addEventListener("pointerup", (e) => { if (drag && !drag.moved && e.target === cv && VIEW !== "inside") { const k = under(e); if (k >= 0) choose(k); } drag = null; });
+addEventListener("pointercancel", () => drag = null);
+
+new ResizeObserver(() => { const b = cv.getBoundingClientRect(), w = b.width; unit = w / 720; H = b.height / unit;
+  top = ($(".sw-head").getBoundingClientRect().bottom - b.top) / unit + 12; foot = ($(".sw-label").getBoundingClientRect().top - b.top) / unit - 10;
+  dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(b.height * dpr); draw(); }).observe(root);
+let last = 0, seen = true; new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(root);
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (seen && !paused) {
+    clock += dt;
+    // a visitor moving through with the keyboard keeps their place
+    if (!drag && clock > 2 && !root.querySelector(".sw-stars :focus-visible, .sw-label:focus-visible")) held += dt;
+    if (held > HOLD) choose((active + 1) % N);
+    lit.forEach((v, k) => lit[k] = v + ((k === active ? 1 : 0) - v) * (1 - Math.exp(-dt * 3.4)));
+    depth += (active - depth) * (1 - Math.exp(-dt * 2.6)); draw();
+  }
+  requestAnimationFrame(frame);
+}
+still.addEventListener("change", () => { setPaused(still.matches); settle(); draw(); });
+function setView(view) {
+  VIEW = choices.some(b => b.value === view) ? view : "around";
+  S = cameras[VIEW];
+  choices.forEach(b => b.setAttribute("aria-pressed", String(b.value === VIEW)));
+  yaw = 0; held = 0; drag = null;
+  draw();
+}
+choices.forEach(button => button.onclick = () => {
+  setView(button.value);
+  history.replaceState(null,"","#"+VIEW);
+});
+addEventListener("hashchange", () => setView(location.hash.slice(1)));
+setView(location.hash.slice(1));
+setPaused(paused); choose(0); requestAnimationFrame(frame);
+root.sw = { get state() { return { active, paused, clock, seen }; }, choose };
+})();
+</script>
+</main>
+</body></html>
